@@ -1925,3 +1925,5 @@ body { transition: background-color 300ms, color 300ms; }
   padding: 14px 22px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: .12em;
 }
 .embed__poster:hover .embed__play { background: var(--blue); }
+/* no rule above the Selected heading */
+.year-break--sel { border-top: 0; padding-top: 0; }
