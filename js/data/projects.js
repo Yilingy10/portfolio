@@ -682,7 +682,7 @@ Escalating natural disasters reveal the serious consequences of harming nature. 
         { cn: "小满", en: "Grain Buds", date: "May 21", ph: "Wheat ripens" },
         { cn: "芒种", en: "Grain in Ear", date: "June 05", ph: "Parrots call" },
         { cn: "夏至", en: "Summer Solstice", date: "June 21", ph: "Cicadas begin to chirp" },
-        { cn: "小暑", en: "Minor Heat", date: "July 07", ph: "Field mice hide" },
+        { cn: "小暑", en: "Minor Heat", date: "July 07", ph: "Eagles flap their wings" },
         { cn: "大暑", en: "Major Heat", date: "July 22", ph: "Heavy rains fall" },
         { cn: "立秋", en: "Start of Autumn", date: "August 07", ph: "Cicadas sing in the cold" },
         { cn: "处暑", en: "The End of Heat", date: "August 23", ph: "Eagles hunt birds" },
