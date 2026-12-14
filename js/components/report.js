@@ -515,8 +515,11 @@ export function createLeafType(cfg, src) {
  * Turntable (Rhythm of Solar Term): the 24 calendar records, four seasons of six.
  * Pick a season sleeve, drop a record on the platter; the arm comes in, the record turns,
  * and the term's sound-pattern blooms behind the deck. Drag the record to spin it by hand.
- * Usage: { type: 'turntable', labels: 'labels.webp', patterns: 'patterns.webp', sleeves: 'sleeves.webp', terms: [{ cn, en, date, ph }, … 24] }
+ * Usage: { type: 'turntable', labels: 'labels.webp', patterns: 'patterns.webp', sleeves: 'sleeves.webp', terms: [{ cn, en, date, ph, sound }, … 24] }
  *   labels / patterns: 6×4 sprites in term order; sleeves: 2×2 sprite (spring, summer, autumn, winter).
+ *   sound: { file, title, by, license, url }, the term's recording (file is relative to the project folder).
+ *   The sound fades in when the record starts turning and fades out on pause, swap, eject or leaving the page;
+ *   the record keeps its own 14-second turn whatever the clip's length. Pick the record on the deck again to take it off.
  */
 const TT_SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 const TT_TINT = ['#9FE3C8', '#E6A6DC', '#F0C6A0', '#A9CDF2'];
@@ -559,7 +562,41 @@ export function createTurntable(cfg, src) {
   const shelf = h('ol', { class: 'tt__shelf' });
   const crate = h('div', { class: 'tt__crate' }, h('div', { class: 'tt__sleeves' }, sleeves), shelf);
   const root = h('div', { class: 'tt' }, h('div', { class: 'tt__stage' }, bloom, deck), h('div', { class: 'tt__side' }, now, crate),
-    h('p', { class: 'tt__note mono' }, 'The records are silent here — the film below plays them.'));
+    h('p', { class: 'tt__note mono' }, 'Sounds re-sourced from open recordings after the originals were lost'));
+
+  /* sound: one <audio> element through a gain node, so fades work everywhere (iOS ignores .volume) */
+  const audio = new Audio(); audio.preload = 'none'; audio.crossOrigin = 'anonymous';
+  let actx = null, gain = null, sndFor = -1, sndTok = 0;
+  const FADE_IN = 0.8, FADE_OUT = 0.6;
+  const soundUrl = (i) => (T[i].sound ? src(T[i].sound.file) : '');
+  function unlock() {   // inside a user gesture: start the audio graph so later (timed) starts are allowed
+    if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    actx = new AC(); gain = actx.createGain(); gain.gain.value = 0;
+    actx.createMediaElementSource(audio).connect(gain); gain.connect(actx.destination);
+    if (!audio.src) { audio.src = soundUrl(Math.max(cur, season * 6)); sndFor = Math.max(cur, season * 6); }
+    audio.play().then(() => { if (!playing) audio.pause(); }).catch(() => {});
+  }
+  function ramp(to, sec) {
+    if (gain) { const g = gain.gain, t0 = actx.currentTime; g.cancelScheduledValues(t0); g.setValueAtTime(g.value, t0); g.linearRampToValueAtTime(to, t0 + sec); }
+    else audio.volume = to;
+  }
+  function soundOn(i) {
+    const url = soundUrl(i); if (!url) return;
+    const tok = ++sndTok;
+    if (sndFor !== i) { audio.src = url; sndFor = i; }
+    if (actx && actx.state === 'suspended') actx.resume();
+    if (gain) gain.gain.setValueAtTime(0, actx.currentTime);
+    audio.play().then(() => { if (tok === sndTok) ramp(1, FADE_IN); }).catch(() => {});
+  }
+  function soundOff() {
+    const tok = ++sndTok;
+    if (audio.paused) return;
+    ramp(0, FADE_OUT);
+    setTimeout(() => { if (tok === sndTok) audio.pause(); }, FADE_OUT * 1000 + 40);
+  }
+  root.addEventListener('pointerdown', unlock, true);
+  root.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') unlock(); }, true);
 
   function showSeason(s) {
     season = s;
@@ -567,7 +604,7 @@ export function createTurntable(cfg, src) {
     root.style.setProperty('--tint', TT_TINT[s]);
     shelf.replaceChildren(...T.slice(s * 6, s * 6 + 6).map((t, k) => {
       const i = s * 6 + k; const lab = h('span', { class: 'tt__mini-label' }); spriteAt(lab, cfg.labels, i, 6, 4);
-      return h('li', {}, h('button', { class: `tt__pick${i === cur ? ' is-on' : ''}`, type: 'button', onclick: () => load(i), 'aria-label': `${t.en}, ${t.date}` },
+      return h('li', {}, h('button', { class: `tt__pick${i === cur ? ' is-on' : ''}`, type: 'button', onclick: () => (i === cur ? eject() : load(i)), 'aria-label': `${t.en}, ${t.date}` },
         h('span', { class: 'tt__mini' }, lab), h('span', { class: 'tt__pick-cn' }, t.cn), h('span', { class: 'tt__pick-en mono' }, t.en), h('span', { class: 'tt__pick-d mono' }, t.date)));
     }));
   }
@@ -583,13 +620,26 @@ export function createTurntable(cfg, src) {
     setPlaying(false);
     record.classList.add('is-out');
     setTimeout(() => {
+      if (cur !== i) return;   // another record (or none) was chosen meanwhile
       spriteAt(label, cfg.labels, i, 6, 4); spriteAt(bloom, cfg.patterns, i, 6, 4);
       record.classList.remove('is-empty', 'is-out'); angle = Math.random() * 360;
-      setTimeout(() => setPlaying(true), reduce ? 0 : 450);
+      setTimeout(() => { if (cur === i) setPlaying(true); }, reduce ? 0 : 450);
     }, swap && !reduce ? 380 : 0);
   }
+  function eject() {   // take the record off the platter
+    setPlaying(false);
+    cur = -1; prog = 0;
+    shelf.querySelectorAll('.tt__pick').forEach((b) => b.classList.remove('is-on'));
+    root.querySelector('.tt__np-n').textContent = '—';
+    npCn.textContent = npEn.textContent = npDate.textContent = npPh.textContent = '';
+    record.classList.add('is-out');
+    setTimeout(() => { if (cur < 0) { record.classList.add('is-empty'); record.classList.remove('is-out'); hint.classList.remove('is-off'); } }, reduce ? 0 : 380);
+    tick();
+  }
   function setPlaying(on) {
+    const was = playing;
     playing = on && cur >= 0;
+    if (playing && !was) soundOn(cur); else if (!playing) soundOff();
     root.classList.toggle('is-playing', playing);
     playBtn.textContent = playing ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     tick();
@@ -630,6 +680,16 @@ export function createTurntable(cfg, src) {
   record.addEventListener('pointerup', end); record.addEventListener('pointercancel', end);
 
   new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) tick(); }).observe(root);
+
+  // leaving the page (another route, another tab, closing it) fades the sound out
+  const away = () => { if (playing) setPlaying(false); else soundOff(); };
+  const home = location.hash;
+  const onHash = () => {
+    if (location.hash !== home && location.hash !== '#view') away();   // the router swaps the page after its wipe
+    setTimeout(() => { if (!root.isConnected) { away(); window.removeEventListener('hashchange', onHash); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('pagehide', away); } }, 800);
+  };
+  const onVis = () => { if (document.hidden) away(); };
+  window.addEventListener('hashchange', onHash); document.addEventListener('visibilitychange', onVis); window.addEventListener('pagehide', away);
   showSeason(0);
   return root;
 }

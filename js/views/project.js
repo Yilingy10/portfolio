@@ -155,6 +155,15 @@ export function renderProject(root, p) {
       }
       case 'leaftype': return createLeafType(b, (f) => src(f));
       case 'turntable': return createTurntable(b, (f) => src(f));
+      case 'soundcredits': { // who recorded each sound the turntable plays, with licence and source link
+        const tt = p.blocks.find((x) => x.type === 'turntable');
+        return h('section', { class: 'snd-credits' }, h('h4', { class: 'mono' }, b.title || 'Sound credits'),
+          b.text ? h('p', { class: 'snd-credits__note' }, b.text) : null,
+          h('ol', {}, tt.terms.filter((t) => t.sound).map((t) => h('li', {},
+            h('span', { class: 'snd-credits__t' }, `${t.cn} ${t.en}`),
+            h('span', {}, h('a', { href: t.sound.url, target: '_blank', rel: 'noopener' }, t.sound.title), ` by ${t.sound.by}`),
+            h('span', { class: 'mono snd-credits__l' }, t.sound.license)))));
+      }
       case 'diorama': return createDiorama(b, (f) => (/\.(glb|gltf\.json)$/.test(f) ? f : src(f, 'lg')));
       case 'gacha': return createGacha(b, (f) => (/\.(glb|gltf\.json)$/.test(f) ? f : src(f, 'lg')));
       case 'lineup': return createLineup(b, (f) => f);
