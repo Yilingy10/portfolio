@@ -344,7 +344,7 @@ Within this environment, characters engage in everyday activities such as walkin
 Through movement, observation, and interaction, unfamiliar symbols become part of an experiential context. Participants can gradually develop their own interpretations through the relationships between visual forms, actions, and surrounding environments, even before learning their original meanings.`,
     concept: '', process: '', outcome: '',
     blocks: [
-      { type: 'chapter', title: 'Play it here', text: 'The live site, running in the page. Open it full screen for the best experience.' },
+      { type: 'chapter', title: 'Play it here', text: 'Explore the world yourself. Open it full screen for the best experience.' },
       { type: 'embed', src: 'https://yilingy10.github.io/Dongbaworld/', ratio: '16 / 9', title: 'Dongba World', caption: 'Dongba World · live site', poster: 'world', play: 'Play Dongba World ↗' },
       { type: 'link' },
     ],
