@@ -327,6 +327,31 @@ This compendium preserves that developing conversation. Its works and reflection
     ],
   },
   {
+    slug: 'dongba-world',
+    title: 'Dongba World',
+    year: 2026,
+    categories: ['Interactive'],
+    medium: 'Website: a playable virtual environment',
+    summary: 'A playable virtual environment built from Dongba pictographs and their documented meanings.',
+    cover: 'cover',
+    previews: ['cover', 'activities'],
+    color: '#E9B44C',
+    link: { url: 'https://yilingy10.github.io/Dongbaworld/', label: 'Play Dongba World' },
+    overview: `Dongba World is a playable virtual environment constructed from existing Dongba pictographs and their documented meanings. Original characters are transformed into inhabitants, objects, architectural structures, and natural elements, forming a world built from an existing visual vocabulary.
+
+Within this environment, characters engage in everyday activities such as walking, cooking, playing music, interacting with one another, and dancing around a bonfire. Participants can explore the world, control their characters, and engage in different activities and mini-games.
+
+Through movement, observation, and interaction, unfamiliar symbols become part of an experiential context. Participants can gradually develop their own interpretations through the relationships between visual forms, actions, and surrounding environments, even before learning their original meanings.`,
+    concept: '', process: '', outcome: '',
+    blocks: [
+      { type: 'chapter', title: 'Play it here', text: 'The live site, running in the page. Open it full screen for the best experience.' },
+      { type: 'embed', src: 'https://yilingy10.github.io/Dongbaworld/', ratio: '16 / 9', title: 'Dongba World', caption: 'Dongba World · live site' },
+      { type: 'chapter', title: 'In the world' },
+      { type: 'image', src: 'activities', layout: 'centered' },
+      { type: 'link' },
+    ],
+  },
+  {
     // two works in one project: A Day in Dongba + Can Dongba Order Coffee? (its files stay in their own folder)
     slug: 'a-day-in-dongba',
     title: 'Living in Dongba',
