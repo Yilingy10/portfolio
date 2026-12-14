@@ -51,9 +51,9 @@
 
 /* The whole site sits on warm white with near-black grey type. */
 :root.theme-dark {
-  --paper:   #F4F1EA;   /* warm white page                     */
-  --paper-2: #E9E5DC;   /* wells, image backgrounds            */
-  --paper-3: #FBF9F4;   /* lifted surfaces                     */
+  --paper:   #F8F7F3;   /* warm white page (a touch whiter)    */
+  --paper-2: #EEECE6;   /* wells, image backgrounds            */
+  --paper-3: #FDFCFA;   /* lifted surfaces                     */
   --ink:     #2A2927;   /* near-black grey text                */
   --ink-2:   #67635C;
   --ink-3:   #9C978E;
