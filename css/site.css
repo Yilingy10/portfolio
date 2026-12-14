@@ -1927,3 +1927,8 @@ body { transition: background-color 300ms, color 300ms; }
 .embed__poster:hover .embed__play { background: var(--blue); }
 /* no rule above the Selected heading */
 .year-break--sel { border-top: 0; padding-top: 0; }
+
+/* long full-width rules: a soft grey instead of black */
+:root { --rule: rgba(42, 41, 39, 0.24); }
+.section-head { border-bottom-color: var(--rule); }
+.foot, .filters, .p-meta, .chapter, .next, .year-break, .p-work__head { border-top-color: var(--rule); }
