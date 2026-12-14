@@ -1,6 +1,7 @@
 /*
  * Router. Every page is a hash so the site works on any static host:
- *   #               → Playground (home)
+ *   #               → Archive (the site opens here)
+ *   #playground     → Playground (optional cover)
  *   #archive        → Archive   (#archive-objects etc. pre-selects a filter)
  *   #work-<slug>    → a project
  *   #about          → About
@@ -26,7 +27,9 @@ function parse() {
   if (hash === 'archive' || hash.startsWith('archive-')) return { name: 'archive', filter: hash.slice(8) };
   if (hash === 'about') return { name: 'about' };
   if (hash === 'view') return null; // skip link
-  return { name: 'home' };
+  if (hash === 'playground') return { name: 'home' };
+  // the site opens on the Archive; the Playground is an optional cover at #playground
+  return { name: 'archive', filter: '' };
 }
 
 function label(route) {

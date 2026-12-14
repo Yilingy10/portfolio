@@ -51,7 +51,7 @@ export function renderProject(root, p) {
       h('dd', {}, p.link ? h('a', { href: p.link.url, target: '_blank', rel: 'noopener' }, p.link.label || p.link.url) : `${p.no}`)),
   );
   const head = h('header', {},
-    h('div', { class: 'crumbs mono' }, h('a', { href: '#archive' }, '← Archive'), h('a', { href: '#' }, 'Playground')),
+    h('div', { class: 'crumbs mono' }, h('a', { href: '#archive' }, '← Archive'), h('a', { href: '#playground' }, 'Playground')),
     h('div', { class: 'p-head' }, h('div', { class: 'p-no mono' }, `${p.no} · ${p.year}`), title, p.subtitle ? h('p', { class: 'p-sub' }, p.subtitle) : null, p.credits ? h('p', { class: 'p-credit mono' }, p.credits) : null, meta));
 
   /* hero: full-bleed cover (skipped when the page opens with a book, which is its own hero) */
