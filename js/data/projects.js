@@ -300,7 +300,7 @@ The research is documented in an editorial publication that brings together visu
     medium: 'Spiral-bound compendium with a translucent 3D-printed cover and back; fold-out spreads',
     summary: 'A compendium on Dongba writing: an annotation essay, a visual essay and the studio work around them.',
     cover: 'cover',
-    previews: ['cover', 'spread-17', 'spread-27'],
+    previews: ['cover', 'spread-27'],
     color: '#2FB3C4',
     overview: `Before I Know brings together two forms of research: an annotation essay built through encounters with written texts, and a visual essay developed from a collection of visual references. Alongside them, images of studio work and weekly reflections record how reading, looking, and making changed the questions being asked.
 
@@ -333,8 +333,8 @@ This compendium preserves that developing conversation. Its works and reflection
     categories: ['Interactive'],
     medium: 'Website: a playable virtual environment',
     summary: 'A playable virtual environment built from Dongba pictographs and their documented meanings.',
-    cover: 'cover',
-    previews: ['cover', 'activities'],
+    cover: 'assets/work/before-i-know/spread-27-lg.webp', // the full Dongba World spread, shared with Before I Know
+    previews: ['assets/work/before-i-know/spread-27-lg.webp', 'activities'],
     color: '#E9B44C',
     link: { url: 'https://yilingy10.github.io/Dongbaworld/', label: 'Play Dongba World' },
     overview: `Dongba World is a playable virtual environment constructed from existing Dongba pictographs and their documented meanings. Original characters are transformed into inhabitants, objects, architectural structures, and natural elements, forming a world built from an existing visual vocabulary.
