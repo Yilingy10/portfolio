@@ -183,6 +183,16 @@ export function renderProject(root, p) {
       }
       case 'embed': {
         const url = src(b.src);
+        // another site can only play inside the page when it shares the host (the GitHub site);
+        // elsewhere (the Claude page blocks other sites) show its picture as a big link instead
+        const elsewhere = /^https?:/.test(url) && new URL(url).host !== location.host;
+        if (elsewhere && b.poster) {
+          return h('figure', { class: 'embed' },
+            h('a', { class: 'embed__poster', href: url, target: '_blank', rel: 'noopener', style: { aspectRatio: b.ratio || '16 / 10' } },
+              h('img', { src: src(b.poster), alt: b.title || p.title, loading: 'lazy', decoding: 'async' }),
+              h('span', { class: 'embed__play mono' }, b.play || 'Play ↗')),
+            h('figcaption', { class: 'mono embed__cap' }, h('span', {}, b.caption || ''), h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Open in a new tab ↗')));
+        }
         return h('figure', { class: 'embed' },
           h('div', { class: 'embed__frame', style: { aspectRatio: b.ratio || '16 / 10' } },
             h('iframe', { src: url, title: b.title || p.title, loading: 'lazy' })),

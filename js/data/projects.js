@@ -333,8 +333,8 @@ This compendium preserves that developing conversation. Its works and reflection
     categories: ['Interactive'],
     medium: 'Website: a playable virtual environment',
     summary: 'A playable virtual environment built from Dongba pictographs and their documented meanings.',
-    cover: 'assets/work/before-i-know/spread-27-lg.webp', // the full Dongba World spread, shared with Before I Know
-    previews: ['assets/work/before-i-know/spread-27-lg.webp', 'activities'],
+    cover: 'world',
+    previews: ['world'],
     color: '#E9B44C',
     link: { url: 'https://yilingy10.github.io/Dongbaworld/', label: 'Play Dongba World' },
     overview: `Dongba World is a playable virtual environment constructed from existing Dongba pictographs and their documented meanings. Original characters are transformed into inhabitants, objects, architectural structures, and natural elements, forming a world built from an existing visual vocabulary.
@@ -345,9 +345,7 @@ Through movement, observation, and interaction, unfamiliar symbols become part o
     concept: '', process: '', outcome: '',
     blocks: [
       { type: 'chapter', title: 'Play it here', text: 'The live site, running in the page. Open it full screen for the best experience.' },
-      { type: 'embed', src: 'https://yilingy10.github.io/Dongbaworld/', ratio: '16 / 9', title: 'Dongba World', caption: 'Dongba World · live site' },
-      { type: 'chapter', title: 'In the world' },
-      { type: 'image', src: 'activities', layout: 'centered' },
+      { type: 'embed', src: 'https://yilingy10.github.io/Dongbaworld/', ratio: '16 / 9', title: 'Dongba World', caption: 'Dongba World · live site', poster: 'world', play: 'Play Dongba World ↗' },
       { type: 'link' },
     ],
   },
