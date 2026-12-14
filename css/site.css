@@ -1932,3 +1932,10 @@ body { transition: background-color 300ms, color 300ms; }
 :root { --rule: rgba(42, 41, 39, 0.24); }
 .section-head { border-bottom-color: var(--rule); }
 .foot, .filters, .p-meta, .chapter, .next, .year-break, .p-work__head { border-top-color: var(--rule); }
+
+/* small boxes (filter chips, arrow buttons, ghost buttons, tags): soft grey outline instead of black */
+:root { --box: rgba(42, 41, 39, 0.3); }
+.chip, .icon-btn, .linkout, .book__tab, .storm3d-card, .tour-card, .tag { border-color: var(--box); }
+.btn--ghost, .theme-dark .btn--ghost { box-shadow: inset 0 0 0 1px var(--box); }
+.marker { border-color: var(--box); }
+.chip[aria-pressed="true"] { border-color: var(--ink); }
