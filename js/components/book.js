@@ -77,18 +77,18 @@ export function createBook(pages, { title = 'Book', foldouts = [], allPages = nu
   const img = (src, alt) => pageFace(src, alt);
   const folds = foldouts.map((f) => {
     const gate = f.panels[0] !== pages[f.at];
-    const el = h('div', { class: `fold${gate ? ' fold--gate' : ''}`, 'aria-hidden': 'true' });
-    el.append(h('div', { class: 'fold__base' }, img(f.panels[0], 'Fold-out')));
+    const el = h('div', { class: `bfold${gate ? ' bfold--gate' : ''}`, 'aria-hidden': 'true' });
+    el.append(h('div', { class: 'bfold__base' }, img(f.panels[0], 'Fold-out')));
     let anchor = el, from = 1;
     if (gate) {
-      el.append(h('div', { class: 'fold__flap' },
-        h('div', { class: 'fold__face' }, img(pages[f.at], '')),
-        h('div', { class: 'fold__face fold__face--back' }, img(f.panels[1], 'Fold-out'))));
-      anchor = h('div', { class: 'fold__after' }); el.append(anchor); from = 2;
+      el.append(h('div', { class: 'bfold__flap' },
+        h('div', { class: 'bfold__face' }, img(pages[f.at], '')),
+        h('div', { class: 'bfold__face bfold__face--back' }, img(f.panels[1], 'Fold-out'))));
+      anchor = h('div', { class: 'bfold__after' }); el.append(anchor); from = 2;
     }
     const chain = [];
     for (let i = from; i < f.panels.length; i++) {
-      const p = h('div', { class: 'fold__p' }, h('div', { class: 'fold__face' }, img(f.panels[i], 'Fold-out')));
+      const p = h('div', { class: 'bfold__p' }, h('div', { class: 'bfold__face' }, img(f.panels[i], 'Fold-out')));
       anchor.append(p); chain.push(p); anchor = p;
     }
     el.addEventListener('click', (e) => { e.stopPropagation(); step(1); });

@@ -1884,21 +1884,21 @@ body { transition: background-color 300ms, color 300ms; }
 @media (max-width: 760px) { .p-work__head .mono, .p-work__head h2, .p-work__head p { grid-column: 1 / -1; } }
 
 /* flip book fold-outs: panels that open out to the right of the left page */
-.fold { position: absolute; top: 0; left: 50%; width: var(--pw); height: 100%; z-index: 200; display: none; transform-style: preserve-3d; cursor: pointer; }
-.fold.is-on { display: block; }
-.fold img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fold__base, .fold__face { position: absolute; inset: 0; background: var(--paper-3); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.fold__base { opacity: 0; transition: opacity 250ms linear; }
-.fold.is-open .fold__base { opacity: 1; }
-.fold:not(.fold--gate) .fold__base { opacity: 1; }
-.fold__flap { position: absolute; inset: 0; transform-origin: right center; transform-style: preserve-3d; transition: transform 800ms var(--ease-snap); }
-.fold.is-open .fold__flap { transform: rotateY(-180deg); }
-.fold__face--back { transform: rotateY(180deg); }
-.fold__after { position: absolute; top: 0; left: 200%; width: 100%; height: 100%; transform-style: preserve-3d; }
-.fold__after > .fold__p { left: 0; }
-.fold__p { position: absolute; top: 0; left: 100%; width: 100%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transform: rotateY(-90deg); transition: transform 700ms var(--ease-snap); }
-.fold.is-open .fold__p { transform: rotateY(0deg); }
-.fold__base::after, .fold__face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.10), rgba(0,0,0,0) 6%); }
+.bfold { position: absolute; top: 0; left: 50%; width: var(--pw); height: 100%; z-index: 200; display: none; transform-style: preserve-3d; cursor: pointer; }
+.bfold.is-on { display: block; }
+.bfold img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bfold__base, .bfold__face { position: absolute; inset: 0; background: var(--paper-3); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bfold__base { opacity: 0; transition: opacity 250ms linear; }
+.bfold.is-open .bfold__base { opacity: 1; }
+.bfold:not(.bfold--gate) .bfold__base { opacity: 1; }
+.bfold__flap { position: absolute; inset: 0; transform-origin: right center; transform-style: preserve-3d; transition: transform 800ms var(--ease-snap); }
+.bfold.is-open .bfold__flap { transform: rotateY(-180deg); }
+.bfold__face--back { transform: rotateY(180deg); }
+.bfold__after { position: absolute; top: 0; left: 200%; width: 100%; height: 100%; transform-style: preserve-3d; }
+.bfold__after > .bfold__p { left: 0; }
+.bfold__p { position: absolute; top: 0; left: 100%; width: 100%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transform: rotateY(-90deg); transition: transform 700ms var(--ease-snap); }
+.bfold.is-open .bfold__p { transform: rotateY(0deg); }
+.bfold__base::after, .bfold__face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.10), rgba(0,0,0,0) 6%); }
 .book__tab {
   position: absolute; top: 50%; left: 100%; z-index: 210; transform: translate(-50%, -50%) rotate(90deg); transform-origin: center;
   display: none; padding: 6px 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
