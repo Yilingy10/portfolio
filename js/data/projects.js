@@ -15,6 +15,9 @@
 
 import { trailText as TRAIL_TEXT } from './trail-text.js';
 
+// Before I Know: 54 pages packed six to a sheet (2 across, 3 down)
+const BK = (n) => `sheet-${Math.ceil(n / 6)}.webp#${(n - 1) % 6}/2x3`;
+
 // files of Can Dongba Order Coffee?, now shown inside Living in Dongba
 const CF = (f) => `assets/work/can-dongba-order-coffee/${/\.[a-z0-9]{2,4}$/i.test(f) ? f : `${f}-lg.webp`}`;
 
@@ -287,6 +290,40 @@ The research is documented in an editorial publication that brings together visu
       { type: 'duo', images: ['mock-hall', 'sheet-01'] },
       { type: 'duo', images: ['cover', 'sheet-02'] },
       { type: 'image', src: 'mock-rust', layout: 'centered' },
+    ],
+  },
+  {
+    slug: 'before-i-know',
+    title: 'Before I Know',
+    year: 2026,
+    categories: ['Editorial', 'Objects'],
+    medium: 'Spiral-bound compendium with a translucent 3D-printed cover and back; fold-out spreads',
+    summary: 'A compendium on Dongba writing: an annotation essay, a visual essay and the studio work around them.',
+    cover: 'cover',
+    previews: ['cover', 'spread-17', 'spread-27'],
+    color: '#2FB3C4',
+    overview: `Before I Know brings together two forms of research: an annotation essay built through encounters with written texts, and a visual essay developed from a collection of visual references. Alongside them, images of studio work and weekly reflections record how reading, looking, and making changed the questions being asked.
+
+Dongba writing provides a personal and cultural starting point. Its pictographic forms can invite recognition before their meanings are known. Yet resemblance alone does not supply the linguistic knowledge, oral traditions, or cultural context involved in reading. The gap between recognizing an image and understanding a writing system makes the inquiry significant: design can create a feeling of familiarity while leaving important knowledge inaccessible.`,
+    concept: `The annotation essay asks how readers contribute memory, expectation, and context to incomplete information. The visual essay then compares three conditions, removed, unreadable, and unfamiliar through selected precedents. Together, these inquiries shift attention toward the decisions that make information available in the first place.`,
+    process: `The studio work follows this shift through peer interpretations, reconstructed images, material experiments, bodily actions, narrative translations, and interactive systems. Weekly reflections preserve moments of uncertainty and changes in direction. The resulting proposition is that understanding begins through an encounter between what is presented and what a reader brings; making a new representation adds another layer of selection and interpretation.
+
+This compendium preserves that developing conversation. Its works and reflections offer specific encounters to examine, while the closing questions remain open for further research.`,
+    outcome: '',
+    blocks: [
+      { type: 'chapter', title: 'The object', text: 'The translucent 3D-printed cover and back, from the original STL files. Drag to turn it; hover to lift the cover.' },
+      { type: 'object', shape: 'coverbook', models: 'assets/models/before-i-know', page: 'cover-lg.webp', lastPage: BK(54), poster: 'cover', zoom: 0.7 },
+      { type: 'chapter', title: 'The pages', text: 'Turn the pages. The full-spread works are fold-outs: they open out to the side, as they do in the book.' },
+      { type: 'book',
+        pages: Array.from({ length: 54 }, (_, i) => BK(i + 1)),
+        // each fold-out opens from the right-hand page it is bound to
+        foldouts: [
+          { at: BK(5), panels: [BK(6), BK(7)] },
+          { at: BK(9), panels: [BK(10), BK(11)] },
+          { at: BK(17), panels: [BK(17), BK(18), BK(19), BK(20), BK(21)] },
+          { at: BK(29), panels: [BK(30), BK(31)] },
+          { at: BK(49), panels: [BK(50), BK(51)] },
+        ] },
     ],
   },
   {

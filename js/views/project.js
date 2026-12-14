@@ -189,8 +189,18 @@ export function renderProject(root, p) {
           h('figcaption', { class: 'mono embed__cap' }, h('span', {}, b.caption || ''), h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Open full screen ↗')));
       }
       case 'blinds': return blinds(b);
-      case 'book':
-        return createBook(b.pages.map((pg) => src(pg)), { title: b.title || p.title });
+      case 'book': {
+        // fold-out panels leave the page-turning order and open from the page they belong to
+        const fo = b.foldouts || [];
+        const hidden = new Set(fo.flatMap((f) => f.panels.filter((x) => x !== f.at)));
+        const flip = b.pages.filter((pg) => !hidden.has(pg));
+        const pageSrc = (pg) => { const [f, cell] = pg.split('#'); return cell ? `${src(f)}#${cell}` : src(pg); };
+        return createBook(flip.map(pageSrc), {
+          title: b.title || p.title,
+          allPages: fo.length ? b.pages.map(pageSrc) : null,
+          foldouts: fo.map((f) => ({ at: flip.indexOf(f.at), panels: f.panels.map(pageSrc) })),
+        });
+      }
       case 'video':
         return h('figure', { class: `fig video${b.bleed ? ' bleed' : ''}` },
           h('video', { src: b.poster ? src(b.src) : `${src(b.src)}#t=${b.at ?? 0.5}`, poster: b.poster ? src(b.poster) : null, controls: true, playsinline: true, preload: b.poster ? 'none' : 'metadata' }),

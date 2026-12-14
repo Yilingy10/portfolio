@@ -16,7 +16,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 const ENV = 0.55; // how much the environment reflection contributes
 
 export function buildShape(o, ctx) {
-  const fn = { lattice, book, spiralbook, poster, ice, tangram, model, mesh }[o.shape] || lattice;
+  const fn = { lattice, book, spiralbook, coverbook, poster, ice, tangram, model, mesh }[o.shape] || lattice;
   return fn(o, ctx);
 }
 
@@ -227,6 +227,99 @@ function spiralbook(o, ctx) {
     hinge.add(shadowed(new THREE.Mesh(front, teal)));
     ctx.onLoad?.();
   }).catch((e) => console.warn('Could not load STL covers', e));
+
+  return {
+    object: g, height: Math.sin(0.3) + 0.12,
+    update(t, dt, hover) { hinge.rotation.z = hover * 0.95; },
+  };
+}
+
+/* ── Coverbook: a 7 × 9 in spiral book with translucent 3D-printed covers ──
+ * The covers come from the STL files as height maps (see assets/models/<book>/):
+ * *-color.png holds how much light each point lets through (thicker = whiter, holes = clear),
+ * *-normal.png the relief. The printed cover page shows through the front. */
+function coverbook(o, ctx) {
+  const W = o.width || 177.8, D = o.depth || 228.6;     // millimetres
+  const BACK = 1.5, FRONT = 2.3, BLOCK = o.block || 6;
+  const g = new THREE.Group();
+  const lin = (file) => { const t = ctx.tex(file); t.colorSpace = THREE.NoColorSpace; return t; };
+  const shell = (name) => new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, map: ctx.tex(`${o.models}/${name}-color.png`), normalMap: lin(`${o.models}/${name}-normal.png`),
+    normalScale: new THREE.Vector2(1.2, 1.2), transparent: true, roughness: 0.42, metalness: 0,
+    clearcoat: 0.6, clearcoatRoughness: 0.35, envMapIntensity: 0.9, depthWrite: false,
+  });
+  const edge = new THREE.MeshPhysicalMaterial({ color: 0xe8f1f3, transparent: true, opacity: 0.55, roughness: 0.4, envMapIntensity: 0.9, depthWrite: false });
+  const none = new THREE.MeshBasicMaterial({ visible: false });
+  const paper = new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: 0.95, envMapIntensity: ENV });
+  // a page can be one cell of a sheet: 'sheet.webp#index/colsxrows'
+  const pageTex = (file) => {
+    const m = /^(.*)#(\d+)\/(\d+)x(\d+)$/.exec(file);
+    if (!m) return ctx.tex(file);
+    const t = ctx.tex(m[1]), i = +m[2], c = +m[3], r = +m[4];
+    t.repeat.set(1 / c, 1 / r); t.offset.set((i % c) / c, 1 - (Math.floor(i / c) + 1) / r);
+    return t;
+  };
+  const pageMat = (file) => new THREE.MeshStandardMaterial({ color: 0xf0f0f0, roughness: 0.85, envMapIntensity: 0.4, toneMapped: false, map: file ? pageTex(file) : null });
+  const coil = new THREE.MeshStandardMaterial({ color: new THREE.Color(o.coil || 0x2fb3c4), roughness: 0.35, metalness: 0.05, envMapIntensity: 0.9 });
+
+  const lean = new THREE.Group();           // tilted like a book on a lectern
+  lean.rotation.x = 0.3;
+  lean.position.y = Math.sin(0.3) * 0.5 + 0.02;
+  g.add(lean);
+  const mm = new THREE.Group();             // everything inside is in millimetres; the book is 1 unit deep
+  mm.scale.setScalar(1 / D);
+  mm.position.set(-(W / D) / 2, 0, 0.5);
+  lean.add(mm);
+
+  // one cover: a frosted slab, top and bottom faces carry the printed relief
+  function slab(name, thick) {
+    const s = new THREE.Group();
+    const face = shell(name);
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(W, D), face);
+    top.rotation.x = -Math.PI / 2; top.position.set(W / 2, thick, -D / 2);
+    const under = new THREE.Mesh(new THREE.PlaneGeometry(W, D), face.clone());
+    under.material.side = THREE.BackSide; under.rotation.x = -Math.PI / 2; under.position.set(W / 2, 0, -D / 2);
+    const sides = new THREE.Mesh(new THREE.BoxGeometry(W, thick, D), [edge, edge, none, none, edge, edge]);
+    sides.position.set(W / 2, thick / 2, -D / 2);
+    top.renderOrder = under.renderOrder = sides.renderOrder = 3;
+    s.add(sides, under, top);
+    return s;
+  }
+
+  const back = slab('back', BACK);
+  mm.add(back);
+
+  // page block: the printed cover page sits under the translucent front, the last page above the back
+  const block = new THREE.Mesh(new THREE.BoxGeometry(W - 4, BLOCK, D - 1), [paper, paper, pageMat(o.page), pageMat(o.lastPage), paper, paper]);
+  block.position.set(W / 2 + 2, BACK + BLOCK / 2, -D / 2);
+  block.castShadow = block.receiveShadow = true;
+  mm.add(block);
+
+  // spiral: one loop through each punched hole (22 holes, 9.5 mm apart, 8 mm from the spine)
+  const holes = o.holes || 22, first = o.firstHole || 14.5, step = o.holeStep || 9.5, hx = 8;
+  const TOTAL = BACK + BLOCK + FRONT;
+  const cy = TOTAL / 2, R = cy + 1.6, dx = Math.sqrt(R * R - cy * cy), start = Math.atan2(cy, dx);
+  const loops = new THREE.InstancedMesh(new THREE.TorusGeometry(R, 0.8, 8, 36, Math.PI * 2 - start * 2), coil, holes);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, start)), one = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < holes; i++) {
+    m4.compose(new THREE.Vector3(hx - dx, cy, -(first + i * step)), q, one);
+    loops.setMatrixAt(i, m4);
+  }
+  loops.castShadow = true;
+  mm.add(loops);
+
+  const hinge = new THREE.Group();
+  hinge.position.set(hx, BACK + BLOCK, 0);
+  mm.add(hinge);
+  const front = slab('front', FRONT);
+  front.position.x = -hx;
+  hinge.add(front);
+
+  // prop behind the book
+  const prop = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.45, Math.sin(0.3), 0.05), new THREE.MeshStandardMaterial({ color: 0x2b2b2e, roughness: 0.8 })));
+  prop.position.set(0, Math.sin(0.3) / 2, -Math.cos(0.3) * 0.5 + 0.06);
+  g.add(prop);
+  queueMicrotask(() => ctx.onLoad?.());
 
   return {
     object: g, height: Math.sin(0.3) + 0.12,

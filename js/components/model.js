@@ -72,7 +72,7 @@ export function createModelViewer({ src, posterSrc, caption = '' }) {
  */
 export function createObjectViewer(cfg, project, { posterSrc = '' } = {}) {
   const label = h('span', { class: 'mono' }, 'Loading 3D object…');
-  const hint = cfg.hint || (cfg.shape === 'spiralbook' ? 'Drag to turn · Scroll to zoom · Hover to open the cover' : 'Drag to turn · Scroll to zoom');
+  const hint = cfg.hint || (cfg.shape === 'spiralbook' || cfg.shape === 'coverbook' ? 'Drag to turn · Scroll to zoom · Hover to open the cover' : 'Drag to turn · Scroll to zoom');
   const box = h('div', { class: 'model model--object', role: 'img', 'aria-label': `${project.title}, 3D object`, style: cfg.aspect ? { aspectRatio: cfg.aspect } : null },
     posterSrc ? h('img', { src: posterSrc, alt: '', style: { width: '100%', height: '100%', objectFit: 'cover', opacity: 0.4 } }) : null, label);
   if (!hasWebGL()) { label.textContent = '3D view unavailable on this device'; return box; }
