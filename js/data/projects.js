@@ -312,14 +312,14 @@ This compendium preserves that developing conversation. Its works and reflection
     outcome: '',
     blocks: [
       { type: 'chapter', title: 'The object', text: 'The translucent 3D-printed cover and back, from the original STL files. Drag to turn it; hover to lift the cover.' },
-      { type: 'object', shape: 'coverbook', models: 'assets/models/before-i-know', page: 'cover-lg.webp', lastPage: BK(54), poster: 'cover', zoom: 0.7 },
+      { type: 'object', shape: 'coverbook', models: 'assets/models/before-i-know', page: 'inner-cover.webp', lastPage: BK(54), poster: 'cover', zoom: 0.7 },
       { type: 'chapter', title: 'The pages', text: 'Turn the pages. The full-spread works are fold-outs: they open out to the side, as they do in the book.' },
       { type: 'book',
         pages: Array.from({ length: 54 }, (_, i) => BK(i + 1)),
         // each fold-out opens from the right-hand page it is bound to
         foldouts: [
           { at: BK(5), panels: [BK(6), BK(7)] },
-          { at: BK(9), panels: [BK(10), BK(11)] },
+          { at: BK(13), panels: [BK(14), BK(15)] },
           { at: BK(17), panels: [BK(17), BK(18), BK(19), BK(20), BK(21)] },
           { at: BK(29), panels: [BK(30), BK(31)] },
           { at: BK(49), panels: [BK(50), BK(51)] },
